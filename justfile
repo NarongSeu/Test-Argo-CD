@@ -1,7 +1,5 @@
-#!/bin/bash
-render-prod: 
-    helm template custom-chart \
-        --values custom-chart/prod-values.yaml 
-render-stag: 
-    helm template custom-chart \
-        --values custom-chart/stag-values.yaml 
+render-prod:
+    helm template custom-chart ./custom-chart --values custom-chart/prod-values.yaml
+
+render-stag:
+    helm template custom-chart ./custom-chart --values custom-chart/stag-values.yaml

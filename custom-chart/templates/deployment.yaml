@@ -1,22 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.appName.app }}-dpl 
+  name: {{ .Values.appName.app }}-dpl
 spec:
+  replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
       app: {{ .Values.appName.app }}
   template:
     metadata:
       labels:
-        app: {{ .Values.appName.app}}
+        app: {{ .Values.appName.app }}
     spec:
+      affinity:
+        {{- toYaml .Values.affinity | nindent 8 }}
+      {{- with .Values.container }}
       containers:
-      - name: {{ .Values.container.name }}
-        image: {{ .Values.container.image }}
-        resources:
-          limits:
-            memory: "128Mi"
-            cpu: "500m"
-        ports:
-        - containerPort: {{ .Values.container.port }}
+        - name: {{ .name }}
+          image: {{ .image }}
+          ports:
+            - containerPort: {{ .port }}
+          env:
+            {{- toYaml .env | nindent 12 }}
+          volumeMounts:
+            {{- toYaml .volumeMounts | nindent 12 }}
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+      volumes:
+        {{- toYaml .volumes | nindent 8 }}
+      {{- end }}
