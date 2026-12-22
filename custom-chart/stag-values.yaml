@@ -28,3 +28,6 @@ container:
   - name: my-spring-vol 
     persistentVolumeClaim: 
       claimName: spring-nfs-pvc-external
+
+ingress:
+  host: stag.3.107.224.49.nip.io
