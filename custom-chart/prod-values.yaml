@@ -12,7 +12,7 @@ affinity:
                 - worker
 container:
   name: nginx-cont
-  image: narongseu09030903/portfolio:v1
+  image: narongseu09030903/portfolio:v2
   port: 80 
   env: 
     - name: POSTGRES_USER
