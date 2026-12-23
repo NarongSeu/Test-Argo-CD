@@ -30,4 +30,4 @@ container:
       claimName: spring-nfs-pvc-external
 
 ingress:
-  host: prod.3.107.224.49.nip.io
+  host: prod.16.178.156.223.nip.io
