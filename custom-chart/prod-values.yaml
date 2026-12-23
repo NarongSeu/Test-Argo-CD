@@ -1,6 +1,6 @@
 appName:
   app: nginx-production
-replicas: 1
+replicas: 3
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
